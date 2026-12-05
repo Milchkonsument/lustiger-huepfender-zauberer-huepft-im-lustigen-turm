@@ -37,6 +37,26 @@ public class AudioManager : Singleton<AudioManager>
         }
 
     }
+
+    private void Awake()
+    {
+
+
+        if (_instance != null)
+        {
+            var allObjects = FindObjectsOfType<AudioManager>();
+            foreach (var obj in allObjects)
+            {
+                if (obj != _instance)
+                {
+                    Destroy(obj);
+                }
+            }
+
+        }
+
+    }
+
     private void SceneManager_activeSceneChanged(Scene arg0, Scene arg1)
     {
         if (arg1.name == "MainMenu")
@@ -77,7 +97,7 @@ public class AudioManager : Singleton<AudioManager>
         {
             sfxSource.Pause();
         }
-        
+
         sfxSource.loop = s.loop;
         sfxSource.clip = s.clip;
         sfxSource.Play();

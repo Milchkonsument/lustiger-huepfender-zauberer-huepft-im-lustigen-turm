@@ -12,7 +12,24 @@ public class ScoreManager : Singleton<ScoreManager>
 
     public override bool DestroyOnLoad => false;
 
-    
+    private void Awake()
+    {
+
+        if (_instance != null)
+        {
+            var allObjects = FindObjectsOfType<ScoreManager>();
+            foreach (var obj in allObjects)
+            {
+                if (obj != _instance)
+                {
+                    Destroy(obj);
+                }
+            }
+
+        }
+
+    }
+
     public void SetName(string newName)
     {
         currentPlayerName = newName;
